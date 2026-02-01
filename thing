@@ -1,0 +1,24 @@
+from gpiozero import PWMOutputDevice
+from time import sleep
+
+# CHANGE THIS if you used a different GPIO
+MOTOR_PIN = 18
+
+motor = PWMOutputDevice(MOTOR_PIN, frequency=1000)
+
+print("Motor test starting...")
+print("Press CTRL+C to stop")
+
+try:
+    while True:
+        print("Motor ON (30%)")
+        motor.value = 0.3   # 30% speed
+        sleep(3)
+
+        print("Motor OFF")
+        motor.value = 0
+        sleep(2)
+
+except KeyboardInterrupt:
+    print("\nStopping motor")
+    motor.value = 0
